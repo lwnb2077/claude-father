@@ -478,7 +478,7 @@ public final class MainActivity extends Activity {
         content.addView(row(name, value, first, onClick));
     }
 
-    /** 一行读数：左边是项目，右边是读到的值。通过的项目不画任何图标，值本身就是证据。 */
+    /** 一行读数：左边是项目，右边是读到的值。通过的值用绿色，不画图标；设置行的值用正文色。 */
     private View row(String name, String value, boolean first, View.OnClickListener onClick) {
         LinearLayout wrap = new LinearLayout(this);
         wrap.setOrientation(LinearLayout.VERTICAL);
@@ -492,7 +492,7 @@ public final class MainActivity extends Activity {
         TextView n = text(16, 500, ink);
         n.setText(name);
         r.addView(n);
-        TextView v = text(15, 400, onClick == null ? muted : pass);
+        TextView v = text(15, 500, onClick == null ? pass : ink);
         v.setLineSpacing(0, 1.3f);
         v.setGravity(Gravity.END);
         v.setPadding(dp(20), dp(1), 0, 0);
