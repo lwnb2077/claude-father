@@ -1,0 +1,6 @@
+dist/
+signing/
+*.jks
+*.pass
+*.apk
+.agent-bridge/

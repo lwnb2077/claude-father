@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F5F6F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#151A22</color>
+    <color name="muted">#5C6675</color>
+    <color name="line">#DDE1E8</color>
+    <color name="pass">#0E7C7B</color>
+    <color name="warn">#B0740A</color>
+    <color name="warn_ink">#6E4700</color>
+    <color name="warn_bg">#FFF3D6</color>
+    <color name="fail">#C43A22</color>
+    <color name="fail_ink">#8E2412</color>
+    <color name="fail_bg">#FBE7E1</color>
+</resources>
