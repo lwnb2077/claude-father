@@ -250,7 +250,7 @@ public final class MainActivity extends Activity {
 
         // 内容没变就不重画，免得每 3 秒闪一下、滚动位置被重置
         StringBuilder sigb = new StringBuilder(prefs.mode()).append(ipRunning).append(ipStep).append(fresh)
-                .append(ip == null ? 0 : ip.at).append(prefs.trustedGateway());
+                .append(ip == null ? 0 : ip.at).append(ip != null && ip.askedClaude).append(prefs.trustedGateway());
         for (Item it : local) {
             sigb.append('|').append(it.name).append(it.level).append(it.text);
         }
@@ -273,6 +273,11 @@ public final class MainActivity extends Activity {
             headline.setText("本机没问题");
             sub.setText("手机这边 " + passes + " 项都符合" + (warns > 0 ? "，另有 " + warns + " 条提示" : "")
                     + "。出口 IP 还没查，想确认就点下面的“查出口 IP”。");
+        } else if (!ip.askedClaude) {
+            signal.setBackground(pill(pass, dp(3)));
+            headline.setText("本机没问题");
+            sub.setText("海外出口也符合" + (warns > 0 ? "，另有 " + warns + " 条提示" : "")
+                    + "。没有问 claude.ai，如果你给 Claude 单独分流，它实际走的出口可能不是这个。");
         } else {
             signal.setBackground(pill(pass, dp(3)));
             headline.setText("可以打开 Claude");

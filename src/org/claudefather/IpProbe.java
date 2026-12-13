@@ -110,7 +110,7 @@ final class IpProbe {
         Exit main = claude != null ? claude : abroad;
         if (main != null) {
             progress.step("正在查出口 IP 的属性");
-            addAttributes(r, main);
+            addAttributes(r, main, claude != null);
         }
 
         progress.step("正在查 DNS 出口");
@@ -129,7 +129,9 @@ final class IpProbe {
                 : Item.fail(name, text + "，不在 Anthropic 的支持地区内", fix);
     }
 
-    private static void addAttributes(Result r, Exit main) {
+    private static void addAttributes(Result r, Exit main, boolean isClaude) {
+        // 没问 claude.ai 时，下面两项说的是海外出口；Claude 单独分流的话不一定适用
+        String scope = isClaude ? "" : "这说的是海外出口。Claude 单独分流的话，选“也问 claude.ai”再看。";
         try {
             JSONObject j = new JSONObject(get("http://ip-api.com/json/" + main.ip
                     + "?fields=status,message,countryCode,city,timezone,offset,isp,org,as,mobile,proxy,hosting"));
@@ -149,7 +151,7 @@ final class IpProbe {
             }
             if (j.optBoolean("hosting") || j.optBoolean("proxy")) {
                 r.items.add(Item.warn("出口类型", String.join("、", flags) + "。" + owner
-                        + "。这类 IP 更容易被要求验证身份", "有条件就换成住宅或运营商 IP，并固定长期使用同一个"));
+                        + "。这类 IP 更容易被要求验证身份", scope + "有条件就换成住宅或运营商 IP，并固定长期使用同一个"));
             } else {
                 r.items.add(Item.pass("出口类型", (flags.isEmpty() ? "住宅或运营商 IP" : String.join("、", flags)) + "  " + owner));
             }
@@ -162,7 +164,7 @@ final class IpProbe {
                     r.items.add(Item.pass("时区与出口", "一致，都是 " + utc(myOffset)));
                 } else {
                     r.items.add(Item.warn("时区与出口", "手机是 " + utc(myOffset) + "，出口在 " + utc(ipOffset)
-                            + "（" + zone + "）", "把手机时区手动改成 " + zone + "，或换一个和手机时区一致的出口"));
+                            + "（" + zone + "）", scope + "把手机时区手动改成 " + zone + "，或换一个和手机时区一致的出口"));
                 }
             }
         } catch (Exception e) {

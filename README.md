@@ -4,6 +4,8 @@
 
 Claude 安卓版内置一套设备校验，能读到手机连着哪国的基站、SIM 是哪国的、有没有开 VPN、系统代理、DNS、时区、语言等几百项状态。这些里有不少是你平时随手就会改变的：关了飞行模式、换了个 Wi‑Fi、VPN 掉了。Claude Father 把其中你能控制的那些逐项读出来，告诉你哪项不对、怎么改。
 
+<img src="docs/dark.png" width="280" alt="深色界面"> <img src="docs/light.png" width="280" alt="浅色界面">
+
 它只读、只提示，不修改任何设置，不伪装任何信息，也不启动 Claude。
 
 支持 Android 8.0 及以上的各品牌手机。安装包约 45 KB，纯 Java，没有第三方依赖。
